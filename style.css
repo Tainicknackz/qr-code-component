@@ -1,121 +1,141 @@
-/* ===== */
-/* FONTS */
-/* ===== */
-@font-face {
-  font-family: "Outfit";
-  src: url("Outfit/static/Outfit-Thin.ttf");
-  font-weight: 100;
-}
+/* ============ */
+/* DESIGN SETUP */
+/* ============ */
 
-@font-face {
-  font-family: "Outfit";
-  src: url("Outfit/static/Outfit-ExtraLight.ttf");
-  font-weight: 200;
-}
+:root {
+  /* COLORS */
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-slate-300: hsl(212, 45%, 89%);
+  --clr-slate-900: hsl(218, 44%, 22%);
+  --clr-slate-500: hsl(216, 15%, 48%);
 
-@font-face {
-  font-family: "Outfit";
-  src: url("Outfit/static/Outfit-Light.ttf");
-  font-weight: 300;
-}
+  /* SPACING */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
 
-@font-face {
-  font-family: "Outfit";
-  src: url("Outfit/static/Outfit-Regular.ttf");
-  font-weight: 400;
-}
+  /* TYPOGRAPHY [DESKTOP] */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.5rem;
 
-@font-face {
-  font-family: "Outfit";
-  src: url("Outfit/static/Outfit-Medium.ttf");
-  font-weight: 500;
-}
+  /* TYPOGRAPHY [MOBILE] */
+  --fs-sm-mobile: 0.875rem;
+  --fs-md-mobile: 1.4rem;
 
-@font-face {
-  font-family: "Outfit";
-  src: url("Outfit/static/Outfit-SemiBold.ttf");
-  font-weight: 600;
-}
+  /* RADIUS */
+  --radius-md: 12px;
+  --radius-lg: 20px;
 
-@font-face {
-  font-family: "Outfit";
-  src: url("Outfit/static/Outfit-Bold.ttf");
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: "Outfit";
-  src: url("Outfit/static/Outfit-ExtraBold.ttf");
-  font-weight: 800;
-}
-
-@font-face {
-  font-family: "Outfit";
-  src: url("Outfit/static/Outfit-Black.ttf");
-  font-weight: 900;
+  /* SHADOW */
+  --shadow-card:
+    0 10px 25px rgba(31, 50, 81, 0.08), 0 4px 10px rgba(31, 50, 81, 0.05);
+  --shadow-text: 0 0 4px rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-text-hover:
+    0 0 6px rgba(255, 255, 255, 0.6), 0 0 12px rgba(255, 255, 255, 0.4);
 }
 
 /* ============= */
 /* RESET STYLING */
 /* ============= */
+
+html {
+  box-sizing: border-box;
+}
+
 *,
 *::before,
 *::after {
   margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  box-sizing: inherit;
 }
 
-.page-wrapper {
+body {
+  font-family: "Outfit", sans-serif;
   display: flex;
+  flex-direction: column;
   min-block-size: 100dvh;
+  background-color: var(--clr-slate-300);
+  line-height: 1.5;
+}
+
+/* ============== */
+/* CARD CONTAINER */
+/* ============== */
+
+main {
+  display: flex;
+  flex: 1;
+  padding: var(--space-md);
   justify-content: center;
   align-items: center;
-  background-color: hsl(212, 45%, 89%);
 }
 
-.main {
-  padding: 0.8rem;
-  max-inline-size: clamp(300px, 90%, 600px);
-  background-color: #fff;
-  border-radius: 1.25rem;
-}
-
-/* ============= */
-/* MAIN ELEMENTS */
-/* ============= */
-.main__image {
-  display: block;
-  max-inline-size: 100%;
-  block-size: auto;
-  border-radius: 0.75rem;
-}
-
-.main__title,
-.main__description {
-  margin-block-start: 1.25rem;
+.card {
+  padding: var(--space-md) var(--space-md) var(--space-lg);
+  inline-size: 100%;
+  max-inline-size: 320px;
   text-align: center;
+  background-color: var(--clr-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
-.main__title {
-  font-size: clamp(22px, calc(22px + (3 * ((100vw - 320px) / 65))), 25px);
-  font-family: "Outfit", sans-serif;
+.card__img {
+  display: block;
+  inline-size: 100%;
+  border-radius: var(--radius-md);
+  margin-block-end: var(--space-md);
+}
+
+.card__title {
+  font-size: var(--fs-lg);
   font-weight: 700;
-  margin-inline: auto;
-  color: hsl(218, 44%, 22%);
+  margin-block-end: var(--space-sm);
+  color: var(--clr-slate-900);
 }
 
-.main__description {
-  font-family: "Outfit", sans-serif;
-  font-weight: 400;
+.card__desc {
+  font-size: var(--fs-sm);
   margin-inline: auto;
-  margin-block-end: 1.3rem;
   max-inline-size: 25ch;
-  color: hsl(216, 15%, 48%);
+  color: var(--clr-slate-500);
 }
 
-@media (min-width: 387px) {
-  .main {
-    max-inline-size: 320px;
+/* ====== */
+/* FOOTER */
+/* ====== */
+
+footer {
+  font-size: var(--fs-xs);
+  padding: var(--space-sm);
+  text-align: center;
+  color: var(--clr-slate-500);
+}
+
+footer a {
+  color: var(--clr-slate-900);
+  text-decoration: none;
+  text-shadow: var(--shadow-text);
+}
+
+footer a:hover {
+  font-weight: 700;
+  text-shadow: var(--shadow-text-hover);
+}
+
+@media (max-width: 30rem) {
+  .card {
+    padding: var(--space-sm);
+  }
+
+  .card__title {
+    font-size: var(--fs-md-mobile);
+  }
+
+  .card__desc {
+    font-size: var(--fs-sm-mobile);
   }
 }

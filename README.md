@@ -11,22 +11,20 @@ This is a solution to the [QR code component challenge on Frontend Mentor](https
   - [Built with](#built-with)
   - [What I learned](#what-i-learned)
   - [Continued development](#continued-development)
-  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
 - [Author](#author)
-- [Acknowledgments](#acknowledgments)
 
 ## Overview
 
 ### Screenshot
 
-![Desktop screenshot](./screenshots/[Screenshot-Desktop].png)
-![Tablet screenshot](./screenshots/[Screenshot-Tablet].png)
-![Mobile screenshot](./screenshots/[Screenshot-Mobile].png)
+![Screenshot [Desktop]](./screenshots/Screenshot%20[Desktop].png)
+![Screenshot [Mobile]](./screenshots/Screenshot%20[Mobile].png)
 
 ### Links
 
-- Solution URL: (https://github.com/Tainicknackz/qr-code-component)
-- Live Site URL: (https://singular-tapioca-43c200.netlify.app/)
+- Solution URL: https://github.com/Tainicknackz/qr-code-component
+- Live Site URL: https://resplendent-peony-5f6d21.netlify.app/
 
 ## My process
 
@@ -35,11 +33,77 @@ This is a solution to the [QR code component challenge on Frontend Mentor](https
 - Semantic HTML5 markup
 - CSS custom properties
 - Flexbox
-- Mobile responsive
+- Mobile-first workflow
+- Responsive design (media queries)
 
 ### What I learned
 
-I learnt how I use combination of CSS properties effectively to center image within its container, resize it to the desired dimensions, and add a rounded border for a polished appearance.
+- How to build a design system using CSS variables
+- The difference between fluid scaling (clamp()) and media queries
+- How to correctly use the BEM naming
+- How to create responsive layouts using Flexbox
 
-- GitHub - (https://github.com/Tainicknackz)
-- Frontend Mentor -(https://www.frontendmentor.io/profile/Tainicknackz)
+```css
+:root {
+  /* COLORS */
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-slate-300: hsl(212, 45%, 89%);
+  --clr-slate-900: hsl(218, 44%, 22%);
+  --clr-slate-500: hsl(216, 15%, 48%);
+
+  /* SPACING */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+
+  /* TYPOGRAPHY [DESKTOP] */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.5rem;
+
+  /* TYPOGRAPHY [MOBILE] */
+  --fs-sm-mobile: 0.875rem;
+  --fs-md-mobile: 1.4rem;
+
+  /* RADIUS */
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* SHADOW */
+  --shadow-card:
+    0 10px 25px rgba(31, 50, 81, 0.08), 0 4px 10px rgba(31, 50, 81, 0.05);
+  --shadow-text: 0 0 4px rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-text-hover:
+    0 0 6px rgba(255, 255, 255, 0.6), 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+}
+```
+
+### These variables ensure:
+
+- Consistency across the UI
+- Easy maintenance and scalability
+- More design control
+
+### Continued development
+
+- Replace media queries with clamp() for fluid typography
+- Explore building resuable UI components from this card
+- Implement dark mode using CSS variables
+
+### AI Collaboration
+
+AI tools (ChatGPT) were used to:
+
+- Review and refactor CSS into a scalable system
+- Debug issues (e.g., CSS variables)
+- learn modern CSS concepts like: clamp() vs media queries and Design setup
+  This helped improve both code quality and the concept of understanding
+
+## Author
+
+- GitHub: https://github.com/Tainicknackz
+- Frontend Mentor - https://www.frontendmentor.io/profile/Tainicknackz
